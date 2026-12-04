@@ -1,0 +1,326 @@
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const { SITE, CATEGORIES, PRODUCTS, formatPrice } = require("./assets/js/data.js");
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[ch]));
+}
+
+function escapeJson(value) {
+  return JSON.stringify(value, null, 2).replace(/<\//g, "<\\/");
+}
+
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function productCard(product, prefix) {
+  const badge = product.badge
+    ? `<span class="badge ${product.badgeTone === "rose" ? "badge--rose" : ""}">${escapeHtml(product.badge)}</span>`
+    : "";
+  const href = `${prefix}san-pham/${product.slug}.html`;
+  const name = escapeHtml(product.name);
+  return `          <article class="product-card">
+            <a class="product-media" href="${href}" aria-label="Xem chi tiết ${name}">
+              <img src="${prefix}${product.image}" alt="${name}" loading="lazy" width="800" height="800">
+              ${badge}
+            </a>
+            <div class="product-body">
+              <span class="product-cat">${escapeHtml(CATEGORIES[product.category].name)}</span>
+              <h3 class="product-name">${name}</h3>
+              <div class="product-foot">
+                <span class="product-price">${formatPrice(product.price)}</span>
+                <button class="add-btn" type="button" data-add="${product.id}" data-action="add" data-id="${product.id}" aria-label="Thêm ${name} vào giỏ hàng">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>`;
+}
+
+function categoryCard(category) {
+  const count = PRODUCTS.filter((product) => product.category === category.key).length;
+  return `          <article class="category-card">
+            <a href="${category.slug}.html">
+              <img src="${category.image}" alt="${escapeHtml(category.name)}" loading="lazy" width="800" height="800">
+              <div class="category-card-body">
+                <h3>${escapeHtml(category.name)}</h3>
+                <p>${escapeHtml(category.intro)}</p>
+                <span>Xem ${count} sản phẩm →</span>
+              </div>
+            </a>
+          </article>`;
+}
+
+function renderPage(template, tokens) {
+  return template.replace(/\{\{([A-Z_]+)\}\}/g, (match, key) =>
+    Object.prototype.hasOwnProperty.call(tokens, key) ? tokens[key] : match,
+  );
+}
+
+function readSource(relative) {
+  return fs.readFileSync(path.join(ROOT, relative), "utf8");
+}
+
+function renderDocument({
+  body,
+  title,
+  description,
+  canonical,
+  ogImage,
+  ogUrl = canonical,
+  ogType = "website",
+  extraHead = "",
+  prefix = "",
+}) {
+  const layout = readSource("src/layout.html");
+  const header = readSource("src/partials/header.html");
+  const drawer = readSource("src/partials/drawer.html");
+  const footer = readSource("src/partials/footer.html");
+
+  const document = layout
+    .replace("{{HEADER}}", header)
+    .replace("{{DRAWER}}", drawer)
+    .replace("{{FOOTER}}", footer);
+
+  return renderPage(document, {
+    PREFIX: prefix,
+    TITLE: escapeHtml(title),
+    DESCRIPTION: escapeHtml(description),
+    CANONICAL_TAG: canonical
+      ? `<link rel="canonical" href="${escapeHtml(canonical)}">`
+      : "",
+    OG_IMAGE: escapeHtml(ogImage),
+    OG_URL: escapeHtml(ogUrl),
+    OG_TYPE: ogType,
+    EXTRA_HEAD: extraHead,
+    BODY: body,
+  });
+}
+
+function categoryOthers(currentKey) {
+  return Object.values(CATEGORIES)
+    .filter((category) => category.key !== currentKey)
+    .map(
+      (category) =>
+        `          <a class="category-other-link" href="${category.slug}.html"><span>${escapeHtml(category.name)}</span><em>→</em></a>`,
+    )
+    .join("\n");
+}
+
+export function buildSite({ outDir = ROOT, quiet = false } = {}) {
+  const home = readSource("src/pages/home.html");
+  const categoryTemplate = readSource("src/pages/category.html");
+  const productTemplate = readSource("src/pages/product.html");
+  const notFoundTemplate = readSource("src/pages/404.html");
+
+  const pages = [];
+  const urls = [];
+  const output = [];
+
+  const homeBody = renderPage(home, {
+    PREFIX: "",
+    PRODUCT_GRID: PRODUCTS.map((product) => productCard(product, "")).join("\n"),
+    CATEGORY_CARDS: Object.values(CATEGORIES).map(categoryCard).join("\n"),
+  });
+  const siteSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        name: SITE.name,
+        url: `${SITE.domain}/`,
+        logo: `${SITE.domain}/assets/img/sunflower.jpg`,
+      },
+      {
+        "@type": "WebSite",
+        name: SITE.name,
+        url: `${SITE.domain}/`,
+        inLanguage: "vi",
+      },
+    ],
+  };
+  const homeHtml = renderDocument({
+    body: homeBody,
+    title: "Móc Len Nhà Bông — Hoa len & thú bông móc tay",
+    description:
+      "Tiệm móc len thủ công: hoa len, thú bông, móc khóa và nguyên liệu móc len. Móc tay 100%, nhận đặt theo yêu cầu, giao hàng toàn quốc.",
+    canonical: `${SITE.domain}/`,
+    ogImage: `${SITE.domain}/assets/img/sunflower.jpg`,
+    extraHead: `<script type="application/ld+json">${escapeJson(siteSchema)}</script>`,
+  });
+  pages.push("index.html");
+  urls.push(`${SITE.domain}/`);
+  output.push({ page: "index.html", html: homeHtml });
+
+  for (const category of Object.values(CATEGORIES)) {
+    const items = PRODUCTS.filter((product) => product.category === category.key);
+    const body = renderPage(categoryTemplate, {
+      PREFIX: "",
+      CATEGORY_NAME: escapeHtml(category.name),
+      CATEGORY_INTRO: escapeHtml(category.intro),
+      CATEGORY_DESCRIPTION: escapeHtml(category.description),
+      CATEGORY_IMAGE: category.image,
+      CATEGORY_PRODUCT_COUNT: String(items.length),
+      PRODUCT_GRID: items.map((product) => productCard(product, "")).join("\n"),
+      OTHER_CATEGORIES: categoryOthers(category.key),
+    });
+    const html = renderDocument({
+      body,
+      title: `${category.title} | ${SITE.name}`,
+      description: category.description,
+      canonical: `${SITE.domain}/${category.slug}.html`,
+      ogImage: `${SITE.domain}/${category.image}`,
+    });
+    const file = `${category.slug}.html`;
+    pages.push(file);
+    urls.push(`${SITE.domain}/${file}`);
+    output.push({ page: file, html });
+  }
+
+  for (const product of PRODUCTS) {
+    const category = CATEGORIES[product.category];
+    const canonical = `${SITE.domain}/san-pham/${product.slug}.html`;
+    const related = PRODUCTS.filter(
+      (item) => item.category === product.category && item.id !== product.id,
+    ).slice(0, 4);
+    const badge = product.badge
+      ? `<span class="badge ${product.badgeTone === "rose" ? "badge--rose" : ""}">${escapeHtml(product.badge)}</span>`
+      : "";
+
+    const body = renderPage(productTemplate, {
+      PREFIX: "../",
+      CATEGORY_NAME: escapeHtml(category.name),
+      CATEGORY_SLUG: category.slug,
+      PRODUCT_NAME: escapeHtml(product.name),
+      PRODUCT_IMAGE: product.image,
+      PRODUCT_PRICE: formatPrice(product.price),
+      PRODUCT_DESC: escapeHtml(product.desc),
+      PRODUCT_ID: product.id,
+      PRODUCT_BADGE: badge,
+      PRODUCT_DETAILS: product.details
+        .map((detail) => `              <li>${escapeHtml(detail)}</li>`)
+        .join("\n"),
+      RELATED_GRID: related.map((item) => productCard(item, "../")).join("\n"),
+    });
+
+    const productSchema = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.name,
+      image: `${SITE.domain}/${product.image}`,
+      description: product.desc,
+      sku: product.id,
+      brand: { "@type": "Brand", name: SITE.name },
+      offers: {
+        "@type": "Offer",
+        price: product.price,
+        priceCurrency: "VND",
+        availability: "https://schema.org/InStock",
+        url: canonical,
+      },
+    };
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Trang chủ", item: `${SITE.domain}/` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: category.name,
+          item: `${SITE.domain}/${category.slug}.html`,
+        },
+        { "@type": "ListItem", position: 3, name: product.name, item: canonical },
+      ],
+    };
+    const extraHead = [
+      `<script type="application/ld+json">${escapeJson(productSchema)}</script>`,
+      `<script type="application/ld+json">${escapeJson(breadcrumbSchema)}</script>`,
+    ].join("\n  ");
+
+    const html = renderDocument({
+      body,
+      title: `${product.name} — ${SITE.name}`,
+      description: product.desc,
+      canonical,
+      ogImage: `${SITE.domain}/${product.image}`,
+      ogType: "product",
+      extraHead,
+      prefix: "../",
+    });
+
+    const file = `san-pham/${product.slug}.html`;
+    pages.push(file);
+    urls.push(canonical);
+    output.push({ page: file, html });
+  }
+
+  const notFoundBody = renderPage(notFoundTemplate, { PREFIX: "" });
+  const notFoundHtml = renderDocument({
+    body: notFoundBody,
+    title: `Không tìm thấy trang — ${SITE.name}`,
+    description: "Trang bạn tìm không tồn tại. Ghé trang chủ hoặc chọn một danh mục sản phẩm của Móc Len Nhà Bông.",
+    canonical: "",
+    ogUrl: `${SITE.domain}/404.html`,
+    ogImage: `${SITE.domain}/assets/img/sunflower.jpg`,
+    extraHead: '<meta name="robots" content="noindex">',
+  });
+  output.push({ page: "404.html", html: notFoundHtml });
+
+  for (const { page, html } of output) {
+    const target = path.join(outDir, page);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, html);
+  }
+
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls
+  .map(
+    (url) => `  <url>
+    <loc>${escapeXml(url)}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </url>`,
+  )
+  .join("\n")}
+</urlset>
+`;
+  const robots = `User-agent: *
+Allow: /
+
+Sitemap: ${SITE.domain}/sitemap.xml
+`;
+  fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap);
+  fs.writeFileSync(path.join(outDir, "robots.txt"), robots);
+
+  if (!quiet) {
+    // CLI tự in tổng kết; buildSite giữ im lặng khi được gọi từ test.
+  }
+
+  return { pages, urls };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const { pages } = buildSite();
+  console.log(`Built ${pages.length} pages`);
+}

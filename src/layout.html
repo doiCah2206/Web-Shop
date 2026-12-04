@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  {{CANONICAL_TAG}}
+  <meta property="og:type" content="{{OG_TYPE}}">
+  <meta property="og:site_name" content="Móc Len Nhà Bông">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{OG_URL}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{TITLE}}">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <meta name="twitter:image" content="{{OG_IMAGE}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{PREFIX}}assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='33' r='20' fill='%23e8909f'/%3E%3Cpath d='M12 33h40M32 13v40M18 19l28 28M46 19L18 47' stroke='%23fff4ec' stroke-width='3'/%3E%3C/svg%3E">
+  {{EXTRA_HEAD}}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung</a>
+
+  {{HEADER}}
+
+  <main id="main-content">
+{{BODY}}
+  </main>
+
+  {{DRAWER}}
+  {{FOOTER}}
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{PREFIX}}assets/js/data.js"></script>
+  <script src="{{PREFIX}}assets/js/app.js"></script>
+</body>
+</html>

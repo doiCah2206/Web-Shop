@@ -1,0 +1,175 @@
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Móc tay từng sợi len</p>
+          <h1>Hoa len <em>nở mãi</em><br>chẳng phai màu</h1>
+          <p class="lead">
+            Hoa, thú bông và những món quà nhỏ móc tay từ len milk cotton mềm mịn.
+            Mỗi sản phẩm là một chút kiên nhẫn và thương yêu.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#san-pham">Xem sản phẩm</a>
+            <a class="btn btn-ghost" href="#lien-he">Đặt theo yêu cầu</a>
+          </div>
+          <ul class="hero-points">
+            <li>100% móc tay</li>
+            <li>Giao toàn quốc</li>
+            <li>Nhận làm theo mẫu</li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <figure class="hero-card hero-card--main">
+            <img src="{{PREFIX}}assets/img/sunflower.jpg" alt="Bó hoa hướng dương móc len cầm trên tay" width="800" height="1000">
+          </figure>
+          <figure class="hero-card hero-card--sub">
+            <img src="{{PREFIX}}assets/img/tulip-mini.jpg" alt="Ba chậu tulip móc len màu hồng, trắng, tím" width="800" height="800">
+          </figure>
+          <span class="hero-sticker">Móc tay<br>tỉ mỉ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Perks -->
+    <section class="perks" aria-label="Cam kết của tiệm">
+      <div class="container perks-grid">
+        <div class="perk">
+          <span class="perk-icon" aria-hidden="true">✿</span>
+          <div><strong>Làm hoàn toàn thủ công</strong><span>Từng mũi móc đều do tiệm làm tay.</span></div>
+        </div>
+        <div class="perk">
+          <span class="perk-icon" aria-hidden="true">✦</span>
+          <div><strong>Len an toàn, mềm mịn</strong><span>Ưu tiên len milk cotton và len nhung.</span></div>
+        </div>
+        <div class="perk">
+          <span class="perk-icon" aria-hidden="true">♡</span>
+          <div><strong>Gói quà miễn phí</strong><span>Thiệp viết tay khi bạn cần tặng ai đó.</span></div>
+        </div>
+        <div class="perk">
+          <span class="perk-icon" aria-hidden="true">➜</span>
+          <div><strong>Giao hàng toàn quốc</strong><span>Đóng gói cẩn thận, gửi ảnh trước khi ship.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products-section" id="san-pham">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Bộ sưu tập</p>
+            <h2>Sản phẩm của tiệm</h2>
+          </div>
+          <p class="section-desc">
+            Chọn một bó hoa không bao giờ tàn, một người bạn nhỏ cho bàn làm việc,
+            hoặc nguyên liệu để tự móc món đồ của riêng bạn.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="chips" aria-label="Danh mục sản phẩm">
+            <a class="chip is-active" href="{{PREFIX}}index.html#san-pham" aria-current="page">Tất cả</a>
+            <a class="chip" href="{{PREFIX}}hoa-moc-len.html">Hoa móc len</a>
+            <a class="chip" href="{{PREFIX}}thu-bong-moc-khoa.html">Thú bông &amp; móc khóa</a>
+            <a class="chip" href="{{PREFIX}}nguyen-lieu-moc-len.html">Nguyên liệu</a>
+          </div>
+
+          <div class="toolbar-right">
+            <label class="search">
+              <span class="sr-only">Tìm sản phẩm</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                <path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Tìm hoa, thú bông, len…" autocomplete="off">
+            </label>
+            <label class="sort">
+              <span class="sr-only">Sắp xếp sản phẩm</span>
+              <select id="sortSelect">
+                <option value="default">Nổi bật</option>
+                <option value="price-asc">Giá thấp → cao</option>
+                <option value="price-desc">Giá cao → thấp</option>
+                <option value="name">Tên A → Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+{{PRODUCT_GRID}}
+        </div>
+        <p class="empty-state" id="emptyState" hidden>
+          Chưa tìm thấy món nào khớp. Bạn thử từ khoá khác nhé!
+        </p>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="category-section" aria-labelledby="categoryTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Mua theo nhóm</p>
+            <h2 id="categoryTitle">Ba gian hàng nhỏ</h2>
+          </div>
+          <p class="section-desc">Hoa len, thú bông và nguyên liệu — chọn gian hàng bạn muốn ghé trước.</p>
+        </div>
+        <div class="category-grid">
+{{CATEGORY_CARDS}}
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="ve-tiem">
+      <div class="container about-inner">
+        <div class="about-media">
+          <img src="{{PREFIX}}assets/img/bunny.jpg" alt="Hai bé thỏ móc len mặc yếm pastel" width="800" height="800" loading="lazy">
+          <span class="about-tag">Từ 2023</span>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">Về tiệm</p>
+          <h2>Một tiệm nhỏ,<br>làm bằng sự chậm rãi</h2>
+          <p>
+            Nhà Bông bắt đầu từ một cuộn len và một chiếc kim móc trong những buổi tối rảnh rỗi.
+            Đến nay tiệm vẫn giữ cách làm cũ: móc từng mũi, khâu từng chi tiết, gói từng món quà
+            như thể nó sẽ được trao tay cho một người rất quan trọng.
+          </p>
+          <p>
+            Tiệm nhận làm hoa cưới, quà tặng doanh nghiệp và các mẫu theo yêu cầu.
+            Nếu bạn có một ý tưởng chưa biết móc ra sao, cứ nhắn tiệm nhé.
+          </p>
+          <a class="btn btn-ghost" href="#lien-he">Nhắn tiệm một câu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-band" id="lien-he">
+      <div class="container contact-inner">
+        <div>
+          <p class="eyebrow">Liên hệ &amp; đặt hàng</p>
+          <h2>Đặt một món đồ<br>dành riêng cho bạn</h2>
+          <p class="lead">
+            Nhắn Zalo hoặc gọi điện để tiệm tư vấn màu len, kích thước và thời gian hoàn thành.
+            Tiệm thường trả lời trong vòng 2 giờ.
+          </p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-row" id="contactPhone" href="tel:0912345678">
+            <span class="contact-icon" aria-hidden="true">☎</span>
+            <span><em>Điện thoại / Zalo</em><strong id="contactPhoneText">0912 345 678</strong></span>
+          </a>
+          <a class="contact-row" id="contactZalo" href="https://zalo.me/0912345678" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">Z</span>
+            <span><em>Zalo</em><strong id="contactZaloText">zalo.me/0912345678</strong></span>
+          </a>
+          <a class="contact-row" id="contactEmail" href="mailto:hello@moclennhabong.vn">
+            <span class="contact-icon" aria-hidden="true">@</span>
+            <span><em>Email</em><strong id="contactEmailText">hello@moclennhabong.vn</strong></span>
+          </a>
+          <p class="contact-address">Thời gian: 8:00 – 20:00 hằng ngày · TP. Hồ Chí Minh</p>
+        </div>
+      </div>
+    </section>

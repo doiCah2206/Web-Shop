@@ -1,0 +1,48 @@
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Đường dẫn">
+        <ol>
+          <li><a href="{{PREFIX}}index.html">Trang chủ</a></li>
+          <li aria-current="page">{{CATEGORY_NAME}}</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="category-hero">
+      <div class="container category-hero-inner">
+        <div class="category-hero-copy">
+          <p class="eyebrow">Danh mục sản phẩm</p>
+          <h1>{{CATEGORY_NAME}}</h1>
+          <p class="lead">{{CATEGORY_INTRO}}</p>
+          <p class="category-count">{{CATEGORY_PRODUCT_COUNT}} món đang có tại tiệm.</p>
+          <a class="btn btn-primary" href="{{PREFIX}}index.html#san-pham">Xem tất cả sản phẩm</a>
+        </div>
+        <figure class="category-hero-media">
+          <img src="{{PREFIX}}{{CATEGORY_IMAGE}}" alt="{{CATEGORY_NAME}} móc tay" width="800" height="800">
+        </figure>
+      </div>
+    </section>
+
+    <section class="category-products" aria-labelledby="categoryProductsTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Bộ sưu tập</p>
+            <h2 id="categoryProductsTitle">Sản phẩm trong {{CATEGORY_NAME}}</h2>
+          </div>
+          <p class="section-desc">{{CATEGORY_DESCRIPTION}}</p>
+        </div>
+
+        <div class="product-grid">
+{{PRODUCT_GRID}}
+        </div>
+      </div>
+    </section>
+
+    <section class="category-others-section" aria-labelledby="otherCategoriesTitle">
+      <div class="container">
+        <h2 id="otherCategoriesTitle">Ghé danh mục khác</h2>
+        <nav class="category-others" aria-label="Danh mục khác">
+{{OTHER_CATEGORIES}}
+        </nav>
+      </div>
+    </section>

@@ -1,0 +1,56 @@
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Đường dẫn">
+        <ol>
+          <li><a href="{{PREFIX}}index.html">Trang chủ</a></li>
+          <li><a href="{{PREFIX}}{{CATEGORY_SLUG}}.html">{{CATEGORY_NAME}}</a></li>
+          <li aria-current="page">{{PRODUCT_NAME}}</li>
+        </ol>
+      </nav>
+    </div>
+
+    <article class="product-page">
+      <div class="container product-page-inner">
+        <figure class="product-page-media">
+          <img src="{{PREFIX}}{{PRODUCT_IMAGE}}" alt="{{PRODUCT_NAME}}" width="800" height="800">
+          {{PRODUCT_BADGE}}
+        </figure>
+
+        <div class="product-page-info">
+          <p class="eyebrow">{{CATEGORY_NAME}}</p>
+          <h1>{{PRODUCT_NAME}}</h1>
+          <p class="product-page-price">{{PRODUCT_PRICE}}</p>
+          <p class="product-page-desc">{{PRODUCT_DESC}}</p>
+
+          <ul class="product-detail-list">
+{{PRODUCT_DETAILS}}
+          </ul>
+
+          <div class="product-page-buy">
+            <div class="qty" role="group" aria-label="Chọn số lượng">
+              <button type="button" data-qty="-1" aria-label="Giảm số lượng">−</button>
+              <span id="productQty">1</span>
+              <button type="button" data-qty="1" aria-label="Tăng số lượng">+</button>
+            </div>
+            <button class="btn btn-primary" id="productAdd" data-id="{{PRODUCT_ID}}" type="button">Thêm vào giỏ</button>
+          </div>
+
+          <p class="product-hint">Mỗi món đều móc tay nên màu sắc có thể chênh lệch nhẹ so với ảnh. Tiệm nhận đặt màu và kích thước theo yêu cầu.</p>
+          <a class="link-btn product-back" href="{{PREFIX}}{{CATEGORY_SLUG}}.html">← Xem thêm {{CATEGORY_NAME}}</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="related-products" aria-labelledby="relatedTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Cùng danh mục</p>
+            <h2 id="relatedTitle">Có thể bạn cũng thích</h2>
+          </div>
+          <p class="section-desc">Những món khác trong {{CATEGORY_NAME}} để bạn chọn cùng.</p>
+        </div>
+        <div class="product-grid">
+{{RELATED_GRID}}
+        </div>
+      </div>
+    </section>

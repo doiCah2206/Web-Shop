@@ -1,0 +1,96 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { buildSite } from "../build.mjs";
+
+const require = createRequire(import.meta.url);
+const { PRODUCTS: PRODUCTS_TEST } = require("../assets/js/data.js");
+
+const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "moclen-build-"));
+const result = buildSite({ outDir, quiet: true });
+const read = (p) => fs.readFileSync(path.join(outDir, p), "utf8");
+
+test("sinh trang chủ với 12 link sản phẩm", () => {
+  assert.ok(fs.existsSync(path.join(outDir, "index.html")));
+  const html = read("index.html");
+  const links = [...html.matchAll(/href="san-pham\/([a-z0-9-]+)\.html"/g)].map((m) => m[1]);
+  assert.equal(new Set(links).size, 12);
+});
+
+test("title và canonical riêng", () => {
+  const html = read("index.html");
+  assert.match(html, /<title>Móc Len Nhà Bông/);
+  assert.match(html, /rel="canonical" href="https:\/\/moclennhabong\.vn\/"/);
+});
+
+test("layout có header, giỏ hàng và footer", () => {
+  const html = read("index.html");
+  assert.match(html, /id="cartDrawer"/);
+  assert.match(html, /class="site-footer"/);
+  assert.match(html, /lang="vi"/);
+});
+
+test("3 trang danh mục, mỗi trang chỉ có sản phẩm của mình", () => {
+  const expected = {
+    "hoa-moc-len.html": 4,
+    "thu-bong-moc-khoa.html": 4,
+    "nguyen-lieu-moc-len.html": 4,
+  };
+  for (const [file, count] of Object.entries(expected)) {
+    const html = read(file);
+    const links = [...html.matchAll(/href="\.\.\/san-pham\//g)];
+    assert.equal(links.length, 0, `${file} không dùng ../ ở cấp gốc`);
+    assert.equal((html.match(/href="san-pham\//g) || []).length, count);
+    assert.match(html, /class="breadcrumb"/);
+    assert.match(html, /href="index.html"/);
+  }
+});
+
+test("footer mọi trang có 3 link danh mục", () => {
+  const html = read("index.html");
+  for (const slug of ["hoa-moc-len", "thu-bong-moc-khoa", "nguyen-lieu-moc-len"]) {
+    assert.match(html, new RegExp(`href="${slug}\\.html"`));
+  }
+});
+
+test("12 trang sản phẩm dùng prefix ../ và JSON-LD parse được", () => {
+  const product = PRODUCTS_TEST.find((p) => p.id === "tulip-set");
+  const file = `san-pham/${product.slug}.html`;
+  const html = read(file);
+  assert.match(html, /href="\.\.\/assets\/css\/style\.css"/);
+  assert.doesNotMatch(html, /href="assets\//);
+  assert.doesNotMatch(html, /src="assets\//);
+  assert.match(html, /href="\.\.\/index\.html"/);
+  assert.match(html, /class="breadcrumb"/);
+  assert.match(html, /Chậu hoa tulip &amp; cúc/);
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.ok(blocks.length >= 2);
+  const parsed = blocks.map((m) => JSON.parse(m[1]));
+  assert.ok(parsed.some((x) => x["@type"] === "Product" && x.name.includes("&")));
+  assert.ok(parsed.some((x) => x["@type"] === "Product" && x.offers.price === 185000 && x.offers.priceCurrency === "VND"));
+  assert.ok(parsed.some((x) => x["@type"] === "BreadcrumbList"));
+  assert.match(html, /rel="canonical" href="https:\/\/moclennhabong\.vn\/san-pham\/chau-hoa-tulip-cuc-moc-len\.html"/);
+  assert.match(html, /href="\.\.\/san-pham\/[a-z0-9-]+\.html"/);
+});
+
+test("sitemap đúng 16 URL tuyệt đối, không double slash", () => {
+  const xml = read("sitemap.xml");
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(locs.length, 16);
+  assert.ok(locs.includes("https://moclennhabong.vn/"));
+  assert.ok(locs.includes("https://moclennhabong.vn/san-pham/chau-hoa-tulip-cuc-moc-len.html"));
+  for (const loc of locs) assert.doesNotMatch(loc, /[^:]\/\//);
+});
+
+test("robots, 404 và schema trang chủ", () => {
+  assert.match(read("robots.txt"), /Sitemap: https:\/\/moclennhabong\.vn\/sitemap\.xml/);
+  const notFound = read("404.html");
+  assert.match(notFound, /noindex/);
+  assert.match(notFound, /href="index.html"/);
+  const home = read("index.html");
+  assert.match(home, /"@type": "Organization"/);
+  assert.match(home, /"@type": "WebSite"/);
+});
