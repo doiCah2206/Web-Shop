@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://moclennhabong.vn/sitemap.xml
+Sitemap: https://lennhabong.pages.dev/sitemap.xml

@@ -27,5 +27,5 @@ test("id cũ được giữ để không mất giỏ hàng", () => {
 
 test("formatPrice và domain", () => {
   assert.equal(formatPrice(185000), "185.000₫");
-  assert.equal(SITE.domain, "https://moclennhabong.vn");
+  assert.equal(SITE.domain, "https://lennhabong.pages.dev");
 });

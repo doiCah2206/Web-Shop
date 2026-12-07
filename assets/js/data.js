@@ -5,7 +5,7 @@
 
 const SITE = {
   name: "Móc Len Nhà Bông",
-  domain: "https://moclennhabong.vn",
+  domain: "https://lennhabong.pages.dev",
   phone: "0912 345 678",
   zalo: "0912345678",
   zaloUrl: "https://zalo.me/0912345678",

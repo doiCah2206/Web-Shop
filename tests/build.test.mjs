@@ -23,7 +23,7 @@ test("sinh trang chủ với 12 link sản phẩm", () => {
 test("title và canonical riêng", () => {
   const html = read("index.html");
   assert.match(html, /<title>Móc Len Nhà Bông/);
-  assert.match(html, /rel="canonical" href="https:\/\/moclennhabong\.vn\/"/);
+  assert.match(html, /rel="canonical" href="https:\/\/lennhabong\.pages\.dev\/"/);
 });
 
 test("layout có header, giỏ hàng và footer", () => {
@@ -72,7 +72,7 @@ test("12 trang sản phẩm dùng prefix ../ và JSON-LD parse được", () => 
   assert.ok(parsed.some((x) => x["@type"] === "Product" && x.name.includes("&")));
   assert.ok(parsed.some((x) => x["@type"] === "Product" && x.offers.price === 185000 && x.offers.priceCurrency === "VND"));
   assert.ok(parsed.some((x) => x["@type"] === "BreadcrumbList"));
-  assert.match(html, /rel="canonical" href="https:\/\/moclennhabong\.vn\/san-pham\/chau-hoa-tulip-cuc-moc-len\.html"/);
+  assert.match(html, /rel="canonical" href="https:\/\/lennhabong\.pages\.dev\/san-pham\/chau-hoa-tulip-cuc-moc-len\.html"/);
   assert.match(html, /href="\.\.\/san-pham\/[a-z0-9-]+\.html"/);
 });
 
@@ -80,13 +80,13 @@ test("sitemap đúng 16 URL tuyệt đối, không double slash", () => {
   const xml = read("sitemap.xml");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.equal(locs.length, 16);
-  assert.ok(locs.includes("https://moclennhabong.vn/"));
-  assert.ok(locs.includes("https://moclennhabong.vn/san-pham/chau-hoa-tulip-cuc-moc-len.html"));
+  assert.ok(locs.includes("https://lennhabong.pages.dev/"));
+  assert.ok(locs.includes("https://lennhabong.pages.dev/san-pham/chau-hoa-tulip-cuc-moc-len.html"));
   for (const loc of locs) assert.doesNotMatch(loc, /[^:]\/\//);
 });
 
 test("robots, 404 và schema trang chủ", () => {
-  assert.match(read("robots.txt"), /Sitemap: https:\/\/moclennhabong\.vn\/sitemap\.xml/);
+  assert.match(read("robots.txt"), /Sitemap: https:\/\/lennhabong\.pages\.dev\/sitemap\.xml/);
   const notFound = read("404.html");
   assert.match(notFound, /noindex/);
   assert.match(notFound, /href="index.html"/);
