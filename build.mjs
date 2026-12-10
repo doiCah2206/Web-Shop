@@ -160,7 +160,7 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
   };
   const homeHtml = renderDocument({
     body: homeBody,
-    title: "Móc Len Nhà Bông — Hoa len & thú bông móc tay",
+    title: "Móc Len Nhà Bông — Hoa len, thú bông móc tay, giao toàn quốc",
     description:
       "Tiệm móc len thủ công: hoa len, thú bông, móc khóa và nguyên liệu móc len. Móc tay 100%, nhận đặt theo yêu cầu, giao hàng toàn quốc.",
     canonical: `${SITE.domain}/`,
