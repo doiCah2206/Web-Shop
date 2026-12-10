@@ -20,12 +20,8 @@ const state = {
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
-// Trang trong san-pham/ cần "../" để ảnh và link hoạt động.
-const sitePrefix = (() => {
-  const logo = document.querySelector(".logo");
-  const href = logo ? logo.getAttribute("href") || "" : "";
-  return href.startsWith("../") ? "../" : "";
-})();
+// Build ghi sẵn tiền tố ("" ở cấp gốc, "../" trong san-pham/, "/" cho 404).
+const sitePrefix = (document.body && document.body.dataset.prefix) || "";
 
 const escapeHtml = (text) =>
   String(text).replace(/[&<>"']/g, (ch) => ({
@@ -123,7 +119,7 @@ function renderProducts() {
       const badge = product.badge
         ? `<span class="badge ${product.badgeTone === "rose" ? "badge--rose" : ""}">${escapeHtml(product.badge)}</span>`
         : "";
-      const href = `${sitePrefix}san-pham/${product.slug}.html`;
+      const href = `${sitePrefix}san-pham/${product.slug}`;
       return `
         <article class="product-card">
           <a class="product-media" href="${href}" aria-label="Xem chi tiết ${escapeHtml(product.name)}">
@@ -439,7 +435,7 @@ if (els.continueShopping) {
       target.scrollIntoView({ behavior: "smooth" });
     } else {
       const logo = $(".logo");
-      location.href = `${logo ? logo.getAttribute("href") : "index.html"}#san-pham`;
+      location.href = `${logo ? logo.getAttribute("href") : "/"}#san-pham`;
     }
   });
 }

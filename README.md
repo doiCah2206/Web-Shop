@@ -33,21 +33,21 @@ Kết quả mong đợi: `Built 16 pages`, toàn bộ test PASS, `Checked ... li
 | URL | Nội dung |
 |---|---|
 | `/` | Trang chủ, 12 sản phẩm, 3 thẻ danh mục |
-| `/hoa-moc-len.html` | Danh mục Hoa móc len (4 sản phẩm) |
-| `/thu-bong-moc-khoa.html` | Danh mục Thú bông & móc khóa (4 sản phẩm) |
-| `/nguyen-lieu-moc-len.html` | Danh mục Nguyên liệu móc len (4 sản phẩm) |
-| `/san-pham/chau-hoa-tulip-cuc-moc-len.html` | Chậu hoa tulip & cúc móc len |
-| `/san-pham/bo-3-chau-tulip-mini.html` | Bộ 3 chậu tulip mini |
-| `/san-pham/bo-hoa-huong-duong-moc-len.html` | Bó hoa hướng dương móc len |
-| `/san-pham/chau-hoa-lan-chuong.html` | Chậu hoa lan chuông |
-| `/san-pham/tho-moc-len.html` | Thỏ móc len (bộ 2 bé) |
-| `/san-pham/moc-khoa-gau-panda.html` | Móc khóa gấu & panda |
-| `/san-pham/meo-moc-len-deo-tui.html` | Mèo móc len đeo túi |
-| `/san-pham/vit-moc-len.html` | Vịt móc len |
-| `/san-pham/len-milk-cotton-50g.html` | Len Milk Cotton 50g |
-| `/san-pham/len-nhung-dua.html` | Len nhung đũa |
-| `/san-pham/kim-khau-len.html` | Kim khâu len (bộ 6) |
-| `/san-pham/ghim-danh-dau-mui.html` | Ghim đánh dấu mũi |
+| `/hoa-moc-len` | Danh mục Hoa móc len (4 sản phẩm) |
+| `/thu-bong-moc-khoa` | Danh mục Thú bông & móc khóa (4 sản phẩm) |
+| `/nguyen-lieu-moc-len` | Danh mục Nguyên liệu móc len (4 sản phẩm) |
+| `/san-pham/chau-hoa-tulip-cuc-moc-len` | Chậu hoa tulip & cúc móc len |
+| `/san-pham/bo-3-chau-tulip-mini` | Bộ 3 chậu tulip mini |
+| `/san-pham/bo-hoa-huong-duong-moc-len` | Bó hoa hướng dương móc len |
+| `/san-pham/chau-hoa-lan-chuong` | Chậu hoa lan chuông |
+| `/san-pham/tho-moc-len` | Thỏ móc len (bộ 2 bé) |
+| `/san-pham/moc-khoa-gau-panda` | Móc khóa gấu & panda |
+| `/san-pham/meo-moc-len-deo-tui` | Mèo móc len đeo túi |
+| `/san-pham/vit-moc-len` | Vịt móc len |
+| `/san-pham/len-milk-cotton-50g` | Len Milk Cotton 50g |
+| `/san-pham/len-nhung-dua` | Len nhung đũa |
+| `/san-pham/kim-khau-len` | Kim khâu len (bộ 6) |
+| `/san-pham/ghim-danh-dau-mui` | Ghim đánh dấu mũi |
 
 Ngoài ra có `404.html`, `sitemap.xml` và `robots.txt`.
 

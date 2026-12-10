@@ -34,7 +34,7 @@ function productCard(product, prefix) {
   const badge = product.badge
     ? `<span class="badge ${product.badgeTone === "rose" ? "badge--rose" : ""}">${escapeHtml(product.badge)}</span>`
     : "";
-  const href = `${prefix}san-pham/${product.slug}.html`;
+  const href = `${prefix}san-pham/${product.slug}`;
   const name = escapeHtml(product.name);
   return `          <article class="product-card">
             <a class="product-media" href="${href}" aria-label="Xem chi tiết ${name}">
@@ -59,7 +59,7 @@ function productCard(product, prefix) {
 function categoryCard(category) {
   const count = PRODUCTS.filter((product) => product.category === category.key).length;
   return `          <article class="category-card">
-            <a href="${category.slug}.html">
+            <a href="${category.slug}">
               <img src="${category.image}" alt="${escapeHtml(category.name)}" loading="lazy" width="800" height="800">
               <div class="category-card-body">
                 <h3>${escapeHtml(category.name)}</h3>
@@ -121,7 +121,7 @@ function categoryOthers(currentKey) {
     .filter((category) => category.key !== currentKey)
     .map(
       (category) =>
-        `          <a class="category-other-link" href="${category.slug}.html"><span>${escapeHtml(category.name)}</span><em>→</em></a>`,
+        `          <a class="category-other-link" href="${category.slug}"><span>${escapeHtml(category.name)}</span><em>→</em></a>`,
     )
     .join("\n");
 }
@@ -187,18 +187,18 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
       body,
       title: `${category.title} | ${SITE.name}`,
       description: category.description,
-      canonical: `${SITE.domain}/${category.slug}.html`,
+      canonical: `${SITE.domain}/${category.slug}`,
       ogImage: `${SITE.domain}/${category.image}`,
     });
     const file = `${category.slug}.html`;
     pages.push(file);
-    urls.push(`${SITE.domain}/${file}`);
+    urls.push(`${SITE.domain}/${category.slug}`);
     output.push({ page: file, html });
   }
 
   for (const product of PRODUCTS) {
     const category = CATEGORIES[product.category];
-    const canonical = `${SITE.domain}/san-pham/${product.slug}.html`;
+    const canonical = `${SITE.domain}/san-pham/${product.slug}`;
     const related = PRODUCTS.filter(
       (item) => item.category === product.category && item.id !== product.id,
     ).slice(0, 4);
@@ -247,7 +247,7 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
           "@type": "ListItem",
           position: 2,
           name: category.name,
-          item: `${SITE.domain}/${category.slug}.html`,
+          item: `${SITE.domain}/${category.slug}`,
         },
         { "@type": "ListItem", position: 3, name: product.name, item: canonical },
       ],
@@ -274,15 +274,16 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
     output.push({ page: file, html });
   }
 
-  const notFoundBody = renderPage(notFoundTemplate, { PREFIX: "" });
+  const notFoundBody = renderPage(notFoundTemplate, { PREFIX: "/" });
   const notFoundHtml = renderDocument({
     body: notFoundBody,
     title: `Không tìm thấy trang — ${SITE.name}`,
     description: "Trang bạn tìm không tồn tại. Ghé trang chủ hoặc chọn một danh mục sản phẩm của Móc Len Nhà Bông.",
     canonical: "",
-    ogUrl: `${SITE.domain}/404.html`,
+    ogUrl: `${SITE.domain}/404`,
     ogImage: `${SITE.domain}/assets/img/sunflower.jpg`,
     extraHead: '<meta name="robots" content="noindex">',
+    prefix: "/",
   });
   output.push({ page: "404.html", html: notFoundHtml });
 

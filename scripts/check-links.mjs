@@ -23,6 +23,23 @@ function collectHtmlFiles(dir) {
   return files;
 }
 
+function isFile(target) {
+  try {
+    return fs.statSync(target).isFile();
+  } catch {
+    return false;
+  }
+}
+
+// Hỗ trợ URL sạch của Cloudflare Pages: /hoa-moc-len -> hoa-moc-len.html
+function resolveTarget(root, file, rawPath) {
+  const clean = decodeURIComponent(rawPath.split("?")[0]);
+  const base = clean.startsWith("/")
+    ? path.join(root, clean)
+    : path.resolve(path.dirname(file), clean);
+  return [base, `${base}.html`, path.join(base, "index.html")].find(isFile) || null;
+}
+
 export function checkLinks(rootDir) {
   const root = path.resolve(rootDir);
   const files = collectHtmlFiles(root);
@@ -47,17 +64,10 @@ export function checkLinks(rootDir) {
       if (!rawPath) {
         target = file;
       } else {
-        target = path.resolve(path.dirname(file), rawPath);
+        target = resolveTarget(root, file, rawPath);
       }
 
-      let targetExists = false;
-      try {
-        targetExists = fs.statSync(target).isFile();
-      } catch {
-        targetExists = false;
-      }
-
-      if (!targetExists) {
+      if (!target) {
         broken.push({ file: relativeFile, href, reason: "missing file" });
         continue;
       }

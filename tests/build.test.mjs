@@ -16,7 +16,7 @@ const read = (p) => fs.readFileSync(path.join(outDir, p), "utf8");
 test("sinh trang chủ với 12 link sản phẩm", () => {
   assert.ok(fs.existsSync(path.join(outDir, "index.html")));
   const html = read("index.html");
-  const links = [...html.matchAll(/href="san-pham\/([a-z0-9-]+)\.html"/g)].map((m) => m[1]);
+  const links = [...html.matchAll(/href="san-pham\/([a-z0-9-]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(links).size, 12);
 });
 
@@ -45,14 +45,14 @@ test("3 trang danh mục, mỗi trang chỉ có sản phẩm của mình", () =>
     assert.equal(links.length, 0, `${file} không dùng ../ ở cấp gốc`);
     assert.equal((html.match(/href="san-pham\//g) || []).length, count);
     assert.match(html, /class="breadcrumb"/);
-    assert.match(html, /href="index.html"/);
+    assert.match(html, /href="\/"/);
   }
 });
 
 test("footer mọi trang có 3 link danh mục", () => {
   const html = read("index.html");
   for (const slug of ["hoa-moc-len", "thu-bong-moc-khoa", "nguyen-lieu-moc-len"]) {
-    assert.match(html, new RegExp(`href="${slug}\\.html"`));
+    assert.match(html, new RegExp(`href="/${slug}"`));
   }
 });
 
@@ -63,7 +63,7 @@ test("12 trang sản phẩm dùng prefix ../ và JSON-LD parse được", () => 
   assert.match(html, /href="\.\.\/assets\/css\/style\.css"/);
   assert.doesNotMatch(html, /href="assets\//);
   assert.doesNotMatch(html, /src="assets\//);
-  assert.match(html, /href="\.\.\/index\.html"/);
+  assert.match(html, /href="\/"/);
   assert.match(html, /class="breadcrumb"/);
   assert.match(html, /Chậu hoa tulip &amp; cúc/);
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
@@ -72,8 +72,8 @@ test("12 trang sản phẩm dùng prefix ../ và JSON-LD parse được", () => 
   assert.ok(parsed.some((x) => x["@type"] === "Product" && x.name.includes("&")));
   assert.ok(parsed.some((x) => x["@type"] === "Product" && x.offers.price === 185000 && x.offers.priceCurrency === "VND"));
   assert.ok(parsed.some((x) => x["@type"] === "BreadcrumbList"));
-  assert.match(html, /rel="canonical" href="https:\/\/lennhabong\.pages\.dev\/san-pham\/chau-hoa-tulip-cuc-moc-len\.html"/);
-  assert.match(html, /href="\.\.\/san-pham\/[a-z0-9-]+\.html"/);
+  assert.match(html, /rel="canonical" href="https:\/\/lennhabong\.pages\.dev\/san-pham\/chau-hoa-tulip-cuc-moc-len"/);
+  assert.match(html, /href="\.\.\/san-pham\/[a-z0-9-]+"/);
 });
 
 test("sitemap đúng 16 URL tuyệt đối, không double slash", () => {
@@ -81,7 +81,7 @@ test("sitemap đúng 16 URL tuyệt đối, không double slash", () => {
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.equal(locs.length, 16);
   assert.ok(locs.includes("https://lennhabong.pages.dev/"));
-  assert.ok(locs.includes("https://lennhabong.pages.dev/san-pham/chau-hoa-tulip-cuc-moc-len.html"));
+  assert.ok(locs.includes("https://lennhabong.pages.dev/san-pham/chau-hoa-tulip-cuc-moc-len"));
   for (const loc of locs) assert.doesNotMatch(loc, /[^:]\/\//);
 });
 
@@ -89,8 +89,15 @@ test("robots, 404 và schema trang chủ", () => {
   assert.match(read("robots.txt"), /Sitemap: https:\/\/lennhabong\.pages\.dev\/sitemap\.xml/);
   const notFound = read("404.html");
   assert.match(notFound, /noindex/);
-  assert.match(notFound, /href="index.html"/);
+  assert.match(notFound, /href="\/"/);
   const home = read("index.html");
   assert.match(home, /"@type": "Organization"/);
   assert.match(home, /"@type": "WebSite"/);
+});
+
+test("URL nội bộ dùng dạng sạch, không còn .html", () => {
+  for (const page of ["index.html", "hoa-moc-len.html", "san-pham/chau-hoa-tulip-cuc-moc-len.html", "404.html"]) {
+    assert.doesNotMatch(read(page), /href="[^"]*\.html"/, `${page} còn link .html`);
+  }
+  assert.doesNotMatch(read("sitemap.xml"), /<loc>[^<]*\.html<\/loc>/);
 });
