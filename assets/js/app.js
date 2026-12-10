@@ -127,7 +127,7 @@ function renderProducts() {
             ${badge}
           </a>
           <div class="product-body">
-            <span class="product-cat">${escapeHtml(CATEGORIES[product.category].name)}</span>
+            <span class="product-cat">${escapeHtml(CATEGORIES[product.category].shortName || CATEGORIES[product.category].name)}</span>
             <h3 class="product-name">${escapeHtml(product.name)}</h3>
             <div class="product-foot">
               <span class="product-price">${formatPrice(product.price)}</span>

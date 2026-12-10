@@ -42,7 +42,7 @@ function productCard(product, prefix) {
               ${badge}
             </a>
             <div class="product-body">
-              <span class="product-cat">${escapeHtml(CATEGORIES[product.category].name)}</span>
+              <span class="product-cat">${escapeHtml(CATEGORIES[product.category].shortName || CATEGORIES[product.category].name)}</span>
               <h3 class="product-name">${name}</h3>
               <div class="product-foot">
                 <span class="product-price">${formatPrice(product.price)}</span>
@@ -121,7 +121,7 @@ function categoryOthers(currentKey) {
     .filter((category) => category.key !== currentKey)
     .map(
       (category) =>
-        `          <a class="category-other-link" href="${category.slug}"><span>${escapeHtml(category.name)}</span><em>→</em></a>`,
+        `          <a class="category-other-link" href="${category.slug}"><span>${escapeHtml(category.shortName || category.name)}</span><em>→</em></a>`,
     )
     .join("\n");
 }
@@ -176,6 +176,7 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
     const body = renderPage(categoryTemplate, {
       PREFIX: "",
       CATEGORY_NAME: escapeHtml(category.name),
+      CATEGORY_SHORT_NAME: escapeHtml(category.shortName || category.name),
       CATEGORY_INTRO: escapeHtml(category.intro),
       CATEGORY_DESCRIPTION: escapeHtml(category.description),
       CATEGORY_IMAGE: category.image,
@@ -209,6 +210,7 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
     const body = renderPage(productTemplate, {
       PREFIX: "../",
       CATEGORY_NAME: escapeHtml(category.name),
+      CATEGORY_SHORT_NAME: escapeHtml(category.shortName || category.name),
       CATEGORY_SLUG: category.slug,
       PRODUCT_NAME: escapeHtml(product.name),
       PRODUCT_IMAGE: product.image,

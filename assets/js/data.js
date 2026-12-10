@@ -19,31 +19,34 @@ const CATEGORIES = {
     key: "hoa",
     slug: "hoa-moc-len",
     name: "Hoa móc len",
+    shortName: "Hoa len",
     title: "Hoa móc len móc tay, không phai màu",
     description:
-      "Hoa móc tay từ len milk cotton mềm mịn: tulip, hướng dương, cúc và lan chuông. Một món quà không bao giờ tàn, phù hợp trang trí bàn làm việc hoặc tặng người thương.",
+      "Hoa len thủ công từ milk cotton mềm mịn: tulip, hướng dương, cúc và lan chuông. Một món quà không bao giờ tàn, phù hợp trang trí bàn làm việc hoặc tặng người thương.",
     intro:
-      "Những bó hoa, chậu hoa móc từng mũi bằng len milk cotton — giữ được mãi, chẳng lo phai màu.",
+      "Những bó hoa, chậu hoa làm từng mũi bằng len milk cotton — giữ được mãi, chẳng lo phai màu.",
     image: "assets/img/sunflower.jpg",
   },
   "thu-bong": {
     key: "thu-bong",
     slug: "thu-bong-moc-khoa",
     name: "Thú bông & móc khóa",
+    shortName: "Thú bông",
     title: "Thú bông và móc khóa móc len dễ thương",
     description:
-      "Thỏ, mèo, vịt, gấu và móc khóa panda móc tay từ len mềm. Những người bạn nhỏ cho bàn học, giỏ xách hoặc làm quà tặng.",
+      "Thỏ, mèo, vịt, gấu và móc khóa panda làm tay từ len mềm. Những người bạn nhỏ cho bàn học, giỏ xách hoặc làm quà tặng.",
     intro:
-      "Những người bạn nhỏ móc tay, mỗi bé một tính cách — để bàn học hay làm quà tặng đều xinh.",
+      "Những người bạn nhỏ làm tay, mỗi bé một tính cách — để bàn học hay làm quà tặng đều xinh.",
     image: "assets/img/bunny.jpg",
   },
   "nguyen-lieu": {
     key: "nguyen-lieu",
     slug: "nguyen-lieu-moc-len",
     name: "Nguyên liệu móc len",
+    shortName: "Nguyên liệu",
     title: "Len, kim khâu và ghim đánh dấu cho người móc len",
     description:
-      "Len milk cotton, len nhung, kim khâu len và ghim đánh dấu mũi — nguyên liệu tiệm đang dùng, chọn lọc cho người mới bắt đầu và người móc lâu năm.",
+      "Len milk cotton, len nhung, kim khâu len và ghim đánh dấu mũi — nguyên liệu tiệm đang dùng, chọn lọc cho người mới bắt đầu và người làm lâu năm.",
     intro:
       "Len và dụng cụ tiệm đang dùng hằng ngày, chọn sẵn cho bạn bắt đầu hoặc bổ sung tủ đồ nghề.",
     image: "assets/img/yarn-milk-cotton.jpg",

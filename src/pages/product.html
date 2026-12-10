@@ -2,7 +2,7 @@
       <nav class="breadcrumb" aria-label="Đường dẫn">
         <ol>
           <li><a href="/">Trang chủ</a></li>
-          <li><a href="/{{CATEGORY_SLUG}}">{{CATEGORY_NAME}}</a></li>
+          <li><a href="/{{CATEGORY_SLUG}}">{{CATEGORY_SHORT_NAME}}</a></li>
           <li aria-current="page">{{PRODUCT_NAME}}</li>
         </ol>
       </nav>
@@ -16,7 +16,7 @@
         </figure>
 
         <div class="product-page-info">
-          <p class="eyebrow">{{CATEGORY_NAME}}</p>
+          <p class="eyebrow">{{CATEGORY_SHORT_NAME}}</p>
           <h1>{{PRODUCT_NAME}}</h1>
           <p class="product-page-price">{{PRODUCT_PRICE}}</p>
           <p class="product-page-desc">{{PRODUCT_DESC}}</p>
@@ -34,8 +34,8 @@
             <button class="btn btn-primary" id="productAdd" data-id="{{PRODUCT_ID}}" type="button">Thêm vào giỏ</button>
           </div>
 
-          <p class="product-hint">Mỗi món đều móc tay nên màu sắc có thể chênh lệch nhẹ so với ảnh. Tiệm nhận đặt màu và kích thước theo yêu cầu.</p>
-          <a class="link-btn product-back" href="/{{CATEGORY_SLUG}}">← Xem thêm {{CATEGORY_NAME}}</a>
+          <p class="product-hint">Mỗi món đều làm tay nên màu sắc có thể chênh lệch nhẹ so với ảnh. Tiệm nhận đặt màu và kích thước theo yêu cầu.</p>
+          <a class="link-btn product-back" href="/{{CATEGORY_SLUG}}">← Xem thêm {{CATEGORY_SHORT_NAME}}</a>
         </div>
       </div>
     </article>
@@ -47,7 +47,7 @@
             <p class="eyebrow">Cùng danh mục</p>
             <h2 id="relatedTitle">Có thể bạn cũng thích</h2>
           </div>
-          <p class="section-desc">Những món khác trong {{CATEGORY_NAME}} để bạn chọn cùng.</p>
+          <p class="section-desc">Những món khác trong {{CATEGORY_SHORT_NAME}} để bạn chọn cùng.</p>
         </div>
         <div class="product-grid">
 {{RELATED_GRID}}
