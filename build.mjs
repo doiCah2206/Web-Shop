@@ -128,6 +128,7 @@ function categoryOthers(currentKey) {
 
 export function buildSite({ outDir = ROOT, quiet = false } = {}) {
   const home = readSource("src/pages/home.html");
+  const productsTemplate = readSource("src/pages/products.html");
   const categoryTemplate = readSource("src/pages/category.html");
   const productTemplate = readSource("src/pages/product.html");
   const notFoundTemplate = readSource("src/pages/404.html");
@@ -170,6 +171,23 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
   pages.push("index.html");
   urls.push(`${SITE.domain}/`);
   output.push({ page: "index.html", html: homeHtml });
+
+  const productsBody = renderPage(productsTemplate, {
+    PREFIX: "../",
+    PRODUCT_GRID: PRODUCTS.map((product) => productCard(product, "../")).join("\n"),
+  });
+  const productsHtml = renderDocument({
+    body: productsBody,
+    title: `Tất cả sản phẩm — ${SITE.name}`,
+    description:
+      "Tất cả hoa len, thú bông, móc khóa và nguyên liệu móc len tại Móc Len Nhà Bông. Móc tay, giao hàng toàn quốc.",
+    canonical: `${SITE.domain}/san-pham/`,
+    ogImage: `${SITE.domain}/assets/img/sunflower.jpg`,
+    prefix: "../",
+  });
+  pages.push("san-pham/index.html");
+  urls.push(`${SITE.domain}/san-pham/`);
+  output.push({ page: "san-pham/index.html", html: productsHtml });
 
   for (const category of Object.values(CATEGORIES)) {
     const items = PRODUCTS.filter((product) => product.category === category.key);

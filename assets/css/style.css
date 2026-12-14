@@ -630,6 +630,7 @@ p {
   margin-bottom: 34px;
 }
 
+.section-head h1,
 .section-head h2 {
   font-size: clamp(2rem, 3.6vw, 2.9rem);
 }

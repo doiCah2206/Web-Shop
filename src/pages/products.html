@@ -1,0 +1,59 @@
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Đường dẫn">
+        <ol>
+          <li><a href="/">Trang chủ</a></li>
+          <li aria-current="page">Tất cả sản phẩm</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="products-section products-page" id="san-pham">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Bộ sưu tập</p>
+            <h1>Tất cả sản phẩm</h1>
+          </div>
+          <p class="section-desc">
+            Hoa len, thú bông, móc khóa và nguyên liệu — tất cả món đang có tại tiệm.
+            Lọc theo danh mục hoặc tìm nhanh món bạn thích.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="chips" aria-label="Danh mục sản phẩm">
+            <a class="chip is-active" href="/san-pham/" aria-current="page">Tất cả</a>
+            <a class="chip" href="/hoa-moc-len">Hoa len</a>
+            <a class="chip" href="/thu-bong-moc-khoa">Thú bông</a>
+            <a class="chip" href="/nguyen-lieu-moc-len">Nguyên liệu</a>
+          </div>
+
+          <div class="toolbar-right">
+            <label class="search">
+              <span class="sr-only">Tìm sản phẩm</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                <path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Tìm hoa, thú bông, len…" autocomplete="off">
+            </label>
+            <label class="sort">
+              <span class="sr-only">Sắp xếp sản phẩm</span>
+              <select id="sortSelect">
+                <option value="default">Nổi bật</option>
+                <option value="price-asc">Giá thấp → cao</option>
+                <option value="price-desc">Giá cao → thấp</option>
+                <option value="name">Tên A → Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+{{PRODUCT_GRID}}
+        </div>
+        <p class="empty-state" id="emptyState" hidden>
+          Chưa tìm thấy món nào khớp. Bạn thử từ khoá khác nhé!
+        </p>
+      </div>
+    </section>
