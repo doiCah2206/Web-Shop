@@ -129,6 +129,7 @@ function categoryOthers(currentKey) {
 export function buildSite({ outDir = ROOT, quiet = false } = {}) {
   const home = readSource("src/pages/home.html");
   const productsTemplate = readSource("src/pages/products.html");
+  const aboutTemplate = readSource("src/pages/about.html");
   const categoryTemplate = readSource("src/pages/category.html");
   const productTemplate = readSource("src/pages/product.html");
   const notFoundTemplate = readSource("src/pages/404.html");
@@ -188,6 +189,19 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
   pages.push("san-pham/index.html");
   urls.push(`${SITE.domain}/san-pham/`);
   output.push({ page: "san-pham/index.html", html: productsHtml });
+
+  const aboutBody = renderPage(aboutTemplate, { PREFIX: "" });
+  const aboutHtml = renderDocument({
+    body: aboutBody,
+    title: `Về tiệm — ${SITE.name}`,
+    description:
+      "Chuyện của tiệm móc len Nhà Bông: làm tay từng mũi, nhận mẫu theo yêu cầu, gói quà và giao hàng toàn quốc từ năm 2023.",
+    canonical: `${SITE.domain}/ve-tiem`,
+    ogImage: `${SITE.domain}/assets/img/bunny.jpg`,
+  });
+  pages.push("ve-tiem.html");
+  urls.push(`${SITE.domain}/ve-tiem`);
+  output.push({ page: "ve-tiem.html", html: aboutHtml });
 
   for (const category of Object.values(CATEGORIES)) {
     const items = PRODUCTS.filter((product) => product.category === category.key);
