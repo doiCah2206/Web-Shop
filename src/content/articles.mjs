@@ -14,6 +14,8 @@ const ARTICLES = [
     readingTime: "6 phút đọc",
     published: "2026-12-15",
     image: "assets/img/yarn-milk-cotton.jpg",
+    cover: "assets/img/yarn-milk-cotton.jpg",
+    coverAlt: "Các cuộn len Milk Cotton nhiều màu bên cạnh kéo cắt len và bông cotton",
     excerpt:
       "Từ cuộn len đầu tiên đến chiếc kim vừa tay: danh sách dụng cụ tối giản và 5 mũi cơ bản để bạn bắt đầu.",
     body: `
@@ -66,6 +68,10 @@ const ARTICLES = [
         Mẹo nhỏ: ghim đánh dấu mũi là món rẻ nhất nhưng tiết kiệm nhiều thời gian nhất.
         Khi làm vòng tròn, ghim giúp bạn biết mình đang ở mũi nào mà không phải đếm lại từ đầu.
       </p>
+      <figure class="post-figure">
+        <img src="/assets/img/needles.jpg" alt="Kim khâu len nhựa nhiều màu và ghim đánh dấu mũi hình hoa" width="800" height="800" loading="lazy">
+        <figcaption>Kim khâu len và ghim đánh dấu mũi — hai món nhỏ nhưng dùng gần như mỗi lần làm.</figcaption>
+      </figure>
 
       <h2>4. Học những mũi móc cơ bản</h2>
       <p>Trước khi làm sản phẩm phức tạp, hãy làm quen với các kỹ thuật sau:</p>
@@ -116,7 +122,9 @@ const ARTICLES = [
     tag: "Hướng dẫn",
     readingTime: "7 phút đọc",
     published: "2026-12-15",
-    image: "assets/img/sunflower.jpg",
+    image: "assets/img/tulip-set.jpg",
+    cover: "assets/img/tulip-set.jpg",
+    coverAlt: "Hai chậu hoa tulip và cúc móc len đặt trên bàn",
     excerpt:
       "Một bông hoa năm cánh là mẫu đầu tay dễ thương nhất: từ vòng tròn ma thuật đến lúc giấu chỉ, làm trong một buổi tối.",
     body: `
@@ -163,6 +171,10 @@ const ARTICLES = [
         Công thức số mũi cụ thể cần điều chỉnh theo độ dày của len và kích thước kim móc.
         Với len Milk Cotton và kim 2.5–3 mm, một cánh hoa thường chỉ cần vài mũi là đủ.
       </p>
+      <figure class="post-figure">
+        <img src="/assets/img/lily.jpg" alt="Chậu hoa lan chuông móc len màu trắng trong chậu len" width="1000" height="1000" loading="lazy">
+        <figcaption>Lan chuông trắng — cùng cách làm cánh hoa, chỉ đổi kiểu cánh và màu len.</figcaption>
+      </figure>
 
       <h2>4. Hoàn thiện bông hoa</h2>
       <p>Sau khi hoàn thành các cánh hoa:</p>
@@ -213,6 +225,8 @@ const ARTICLES = [
     readingTime: "5 phút đọc",
     published: "2026-12-15",
     image: "assets/img/yarn-velvet.jpg",
+    cover: "assets/img/yarn-velvet.jpg",
+    coverAlt: "Các cuộn len nhung sợi to nhiều màu xếp cạnh nhau",
     excerpt:
       "Hai loại len phổ biến nhất khác nhau ở độ mềm, độ rõ mũi và cảm giác khi chạm. Chọn đúng sẽ dễ móc hơn rất nhiều.",
     body: `
@@ -254,6 +268,10 @@ const ARTICLES = [
         <li><strong>Móc khóa:</strong> dùng được cả hai loại, tùy kiểu dáng và kích thước mong muốn.</li>
         <li><strong>Người mới học:</strong> nên bắt đầu với loại len có sợi rõ, dễ quan sát và dễ đếm mũi.</li>
       </ul>
+      <figure class="post-figure">
+        <img src="/assets/img/bunny.jpg" alt="Hai bé thỏ móc len mặc yếm pastel" width="800" height="800" loading="lazy">
+        <figcaption>Thú bông là món cần sợi mềm và độ bông; len sợi nhỏ hợp với chi tiết áo quần hơn.</figcaption>
+      </figure>
 
       <h2>4. Những lưu ý khi mua len móc</h2>
       <p>Trước khi chọn, bạn nên kiểm tra:</p>

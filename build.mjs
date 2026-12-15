@@ -74,10 +74,13 @@ function categoryCard(category) {
 function postCard(article, prefix) {
   return `          <article class="post-card">
             <a href="${prefix}goc-moc-len/${article.slug}">
-              <span class="post-tag">${escapeHtml(article.tag)}</span>
-              <h3>${escapeHtml(article.title)}</h3>
-              <p>${escapeHtml(article.excerpt)}</p>
-              <span class="post-more">${escapeHtml(article.readingTime)} →</span>
+              <img class="post-thumb" src="${prefix}${article.cover}" alt="${escapeHtml(article.coverAlt)}" loading="lazy" width="800" height="500">
+              <div class="post-card-body">
+                <span class="post-tag">${escapeHtml(article.tag)}</span>
+                <h3>${escapeHtml(article.title)}</h3>
+                <p>${escapeHtml(article.excerpt)}</p>
+                <span class="post-more">${escapeHtml(article.readingTime)} →</span>
+              </div>
             </a>
           </article>`;
 }
@@ -269,9 +272,12 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
     const published = new Date(`${article.published}T00:00:00Z`);
     const publishedLabel = `Tháng ${published.getUTCMonth() + 1}, ${published.getUTCFullYear()}`;
     const body = renderPage(articleTemplate, {
+      PREFIX: "../",
       ARTICLE_TITLE: escapeHtml(article.title),
       ARTICLE_TAG: escapeHtml(article.tag),
       ARTICLE_META: `${escapeHtml(article.readingTime)} · Cập nhật ${publishedLabel}`,
+      ARTICLE_COVER: article.cover,
+      ARTICLE_COVER_ALT: escapeHtml(article.coverAlt),
       ARTICLE_BODY: article.body,
     });
     const articleSchema = {

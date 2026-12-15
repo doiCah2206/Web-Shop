@@ -123,6 +123,7 @@ test("góc móc len có 3 bài, canonical riêng và không link .html", () => {
     ["cach-chon-len-moc", "cach-moc-hoa-len-don-gian", "nguoi-moi-hoc-moc-len"],
   );
   assert.match(html, /"@type": "CollectionPage"/);
+  assert.equal((html.match(/class="post-thumb"/g) || []).length, 3);
 });
 
 test("mỗi bài blog có BlogPosting JSON-LD, canonical và breadcrumb", () => {
@@ -131,6 +132,8 @@ test("mỗi bài blog có BlogPosting JSON-LD, canonical và breadcrumb", () => 
     assert.match(html, new RegExp(`rel="canonical" href="https:\\/\\/lennhabong\\.pages\\.dev\\/goc-moc-len\\/${slug}"`));
     assert.match(html, /class="breadcrumb"/);
     assert.match(html, /href="\.\.\/assets\/css\/style\.css"/);
+    assert.match(html, /class="container post-cover"/);
+    assert.match(html, /class="post-figure"/);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
     assert.ok(blocks.length >= 2);
     const parsed = blocks.map((m) => JSON.parse(m[1]));
