@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const { SITE, CATEGORIES, PRODUCTS, formatPrice } = require("./assets/js/data.js");
+import { ARTICLES } from "./src/content/articles.mjs";
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 
 function escapeHtml(value) {
@@ -70,6 +71,17 @@ function categoryCard(category) {
           </article>`;
 }
 
+function postCard(article, prefix) {
+  return `          <article class="post-card">
+            <a href="${prefix}goc-moc-len/${article.slug}">
+              <span class="post-tag">${escapeHtml(article.tag)}</span>
+              <h3>${escapeHtml(article.title)}</h3>
+              <p>${escapeHtml(article.excerpt)}</p>
+              <span class="post-more">${escapeHtml(article.readingTime)} →</span>
+            </a>
+          </article>`;
+}
+
 function renderPage(template, tokens) {
   return template.replace(/\{\{([A-Z_]+)\}\}/g, (match, key) =>
     Object.prototype.hasOwnProperty.call(tokens, key) ? tokens[key] : match,
@@ -131,6 +143,8 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
   const productsTemplate = readSource("src/pages/products.html");
   const aboutTemplate = readSource("src/pages/about.html");
   const contactTemplate = readSource("src/pages/contact.html");
+  const blogTemplate = readSource("src/pages/blog.html");
+  const articleTemplate = readSource("src/pages/article.html");
   const categoryTemplate = readSource("src/pages/category.html");
   const productTemplate = readSource("src/pages/product.html");
   const notFoundTemplate = readSource("src/pages/404.html");
@@ -143,6 +157,7 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
     PREFIX: "",
     PRODUCT_GRID: PRODUCTS.map((product) => productCard(product, "")).join("\n"),
     CATEGORY_CARDS: Object.values(CATEGORIES).map(categoryCard).join("\n"),
+    POST_CARDS: ARTICLES.map((article) => postCard(article, "")).join("\n"),
   });
   const siteSchema = {
     "@context": "https://schema.org",
@@ -216,6 +231,93 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
   pages.push("lien-he.html");
   urls.push(`${SITE.domain}/lien-he`);
   output.push({ page: "lien-he.html", html: contactHtml });
+
+  const blogBody = renderPage(blogTemplate, {
+    PREFIX: "../",
+    POST_CARDS: ARTICLES.map((article) => postCard(article, "../")).join("\n"),
+  });
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Góc móc len",
+    description:
+      "Bài viết hướng dẫn cho người mới: dụng cụ cần chuẩn bị, cách làm hoa len và cách chọn len Milk Cotton hay len nhung.",
+    url: `${SITE.domain}/goc-moc-len/`,
+    inLanguage: "vi",
+    hasPart: ARTICLES.map((article) => ({
+      "@type": "BlogPosting",
+      headline: article.title,
+      url: `${SITE.domain}/goc-moc-len/${article.slug}`,
+    })),
+  };
+  const blogHtml = renderDocument({
+    body: blogBody,
+    title: `Góc móc len — Học móc len cho người mới | ${SITE.name}`,
+    description:
+      "Kinh nghiệm bắt đầu với len: dụng cụ cần chuẩn bị, cách làm hoa len đơn giản và cách chọn len Milk Cotton hay len nhung.",
+    canonical: `${SITE.domain}/goc-moc-len/`,
+    ogImage: `${SITE.domain}/assets/img/yarn-milk-cotton.jpg`,
+    extraHead: `<script type="application/ld+json">${escapeJson(blogSchema)}</script>`,
+    prefix: "../",
+  });
+  pages.push("goc-moc-len/index.html");
+  urls.push(`${SITE.domain}/goc-moc-len/`);
+  output.push({ page: "goc-moc-len/index.html", html: blogHtml });
+
+  for (const article of ARTICLES) {
+    const canonical = `${SITE.domain}/goc-moc-len/${article.slug}`;
+    const published = new Date(`${article.published}T00:00:00Z`);
+    const publishedLabel = `Tháng ${published.getUTCMonth() + 1}, ${published.getUTCFullYear()}`;
+    const body = renderPage(articleTemplate, {
+      ARTICLE_TITLE: escapeHtml(article.title),
+      ARTICLE_TAG: escapeHtml(article.tag),
+      ARTICLE_META: `${escapeHtml(article.readingTime)} · Cập nhật ${publishedLabel}`,
+      ARTICLE_BODY: article.body,
+    });
+    const articleSchema = {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: article.title,
+      description: article.description,
+      image: `${SITE.domain}/${article.image}`,
+      datePublished: article.published,
+      dateModified: article.published,
+      inLanguage: "vi",
+      author: { "@type": "Organization", name: SITE.name, url: `${SITE.domain}/` },
+      publisher: {
+        "@type": "Organization",
+        name: SITE.name,
+        logo: { "@type": "ImageObject", url: `${SITE.domain}/assets/img/sunflower.jpg` },
+      },
+      mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+    };
+    const articleBreadcrumb = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Trang chủ", item: `${SITE.domain}/` },
+        { "@type": "ListItem", position: 2, name: "Góc móc len", item: `${SITE.domain}/goc-moc-len/` },
+        { "@type": "ListItem", position: 3, name: article.title, item: canonical },
+      ],
+    };
+    const extraHead = [
+      `<script type="application/ld+json">${escapeJson(articleSchema)}</script>`,
+      `<script type="application/ld+json">${escapeJson(articleBreadcrumb)}</script>`,
+    ].join("\n  ");
+    const html = renderDocument({
+      body,
+      title: `${article.seoTitle} | ${SITE.name}`,
+      description: article.description,
+      canonical,
+      ogImage: `${SITE.domain}/${article.image}`,
+      ogType: "article",
+      extraHead,
+      prefix: "../",
+    });
+    pages.push(`goc-moc-len/${article.slug}.html`);
+    urls.push(canonical);
+    output.push({ page: `goc-moc-len/${article.slug}.html`, html });
+  }
 
   for (const category of Object.values(CATEGORIES)) {
     const items = PRODUCTS.filter((product) => product.category === category.key);

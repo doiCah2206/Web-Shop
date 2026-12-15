@@ -1260,6 +1260,183 @@ p {
   gap: 12px;
 }
 
+/* ---------- Blog ---------- */
+
+.blog-hero {
+  padding: clamp(24px, 4vw, 44px) 0 clamp(16px, 3vw, 26px);
+}
+
+.blog-hero h1 {
+  max-width: 22ch;
+  margin-top: 10px;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.blog-hero .lead {
+  max-width: 56ch;
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.blog-list {
+  padding: 6px 0 clamp(52px, 7vw, 80px);
+}
+
+.blog-teaser {
+  padding: clamp(50px, 7vw, 80px) 0;
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.post-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.post-card a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 22px 22px;
+}
+
+.post-tag {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: #4f6a48;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.post-card h3 {
+  margin-top: 14px;
+  font-size: 1.14rem;
+  line-height: 1.35;
+}
+
+.post-card p {
+  margin-top: 10px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.post-more {
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--rose-dark);
+}
+
+.post {
+  padding-bottom: clamp(52px, 7vw, 80px);
+}
+
+.post-head {
+  max-width: 780px;
+  margin-inline: auto;
+  padding-top: clamp(18px, 4vw, 36px);
+}
+
+.post-head h1 {
+  margin-top: 12px;
+  font-size: clamp(2rem, 4.2vw, 2.9rem);
+}
+
+.post-meta {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.post-body {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-top: clamp(24px, 4vw, 38px);
+}
+
+.post-body h2 {
+  margin-top: 38px;
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+}
+
+.post-body h3 {
+  margin-top: 26px;
+  font-size: 1.2rem;
+}
+
+.post-body p,
+.post-body li {
+  color: #51443c;
+}
+
+.post-body p {
+  margin-top: 14px;
+}
+
+.post-body ul,
+.post-body ol {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding-left: 22px;
+}
+
+.post-body li::marker {
+  color: var(--rose-dark);
+}
+
+.post-body a {
+  color: var(--rose-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.post-note {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--rose);
+  border-radius: 0 14px 14px 0;
+  background: var(--rose-soft);
+  font-size: 0.9rem;
+}
+
+.post-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  max-width: 760px;
+  margin: 42px auto 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+}
+
+.post-cta p {
+  flex: 1 1 260px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -2367,7 +2544,8 @@ p {
 }
 
 @media (max-width: 760px) {
-  .step-grid {
+  .step-grid,
+  .post-grid {
     grid-template-columns: 1fr;
   }
 

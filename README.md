@@ -20,7 +20,7 @@ node --test                        # test dữ liệu, build và link nội bộ
 node scripts/check-links.mjs       # kiểm tra link/anchor hỏng trong site đã build
 ```
 
-Kết quả mong đợi: `Built 19 pages`, toàn bộ test PASS, `Checked ... links, 0 broken`.
+Kết quả mong đợi: `Built 23 pages`, toàn bộ test PASS, `Checked ... links, 0 broken`.
 
 > Các file HTML ở thư mục gốc, các trang trong `san-pham/`, `sitemap.xml`, `robots.txt` và `404.html`
 > là **output sinh tự động**. Không sửa trực tiếp — sửa template trong `src/` hoặc dữ liệu trong
@@ -28,7 +28,7 @@ Kết quả mong đợi: `Built 19 pages`, toàn bộ test PASS, `Checked ... li
 >
 > `assets/css/style.css` và `assets/js/app.js` là file nguồn, được sửa trực tiếp.
 
-## Bản đồ 19 trang
+## Bản đồ 23 trang
 
 | URL | Nội dung |
 |---|---|
@@ -36,6 +36,10 @@ Kết quả mong đợi: `Built 19 pages`, toàn bộ test PASS, `Checked ... li
 | `/san-pham/` | Tất cả sản phẩm, tìm kiếm và sắp xếp |
 | `/ve-tiem` | Về tiệm: câu chuyện, cách làm việc, cam kết |
 | `/lien-he` | Liên hệ: Zalo, điện thoại, email, đặt theo mẫu, FAQ |
+| `/goc-moc-len/` | Góc móc len: mục lục 3 bài viết |
+| `/goc-moc-len/nguoi-moi-hoc-moc-len` | Người mới học móc len cần chuẩn bị gì |
+| `/goc-moc-len/cach-moc-hoa-len-don-gian` | Hướng dẫn móc hoa len đơn giản |
+| `/goc-moc-len/cach-chon-len-moc` | Chọn len Milk Cotton hay len nhung |
 | `/hoa-moc-len` | Danh mục Hoa móc len (4 sản phẩm) |
 | `/thu-bong-moc-khoa` | Danh mục Thú bông & móc khóa (4 sản phẩm) |
 | `/nguyen-lieu-moc-len` | Danh mục Nguyên liệu móc len (4 sản phẩm) |
@@ -62,7 +66,8 @@ Ngoài ra có `404.html`, `sitemap.xml` và `robots.txt`.
 ├── src/
 │   ├── layout.html            # khung HTML + SEO chung
 │   ├── partials/              # header, drawer giỏ hàng, footer
-│   └── pages/                 # home, category, product, 404
+│   ├── pages/                 # home, products, about, contact, blog, article
+│   └── content/articles.mjs   # nội dung 3 bài Góc móc len
 ├── assets/
 │   ├── css/style.css          # giao diện
 │   ├── js/data.js             # SITE, CATEGORIES, PRODUCTS
@@ -126,6 +131,8 @@ Sửa mảng `PRODUCTS` trong `assets/js/data.js`. Mỗi sản phẩm có dạng
 - Trang chủ: `src/pages/home.html` (hero, cam kết, giới thiệu, liên hệ).
 - Trang danh mục: `src/pages/category.html`.
 - Trang chi tiết: `src/pages/product.html`.
+- Góc móc len: `src/pages/blog.html` (mục lục) và `src/pages/article.html` (khung bài viết);
+  nội dung 3 bài nằm trong `src/content/articles.mjs`.
 - Header/footer/drawer: `src/partials/`.
 - SEO mặc định: `src/layout.html`.
 - Màu sắc, font, khoảng cách: biến CSS đầu `assets/css/style.css`.

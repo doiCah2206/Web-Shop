@@ -76,14 +76,16 @@ test("12 trang sản phẩm dùng prefix ../ và JSON-LD parse được", () => 
   assert.match(html, /href="\.\.\/san-pham\/[a-z0-9-]+"/);
 });
 
-test("sitemap đúng 19 URL tuyệt đối, không double slash", () => {
+test("sitemap đúng 23 URL tuyệt đối, không double slash", () => {
   const xml = read("sitemap.xml");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 19);
+  assert.equal(locs.length, 23);
   assert.ok(locs.includes("https://lennhabong.pages.dev/"));
   assert.ok(locs.includes("https://lennhabong.pages.dev/san-pham/"));
   assert.ok(locs.includes("https://lennhabong.pages.dev/ve-tiem"));
   assert.ok(locs.includes("https://lennhabong.pages.dev/lien-he"));
+  assert.ok(locs.includes("https://lennhabong.pages.dev/goc-moc-len/"));
+  assert.ok(locs.includes("https://lennhabong.pages.dev/goc-moc-len/cach-chon-len-moc"));
   assert.ok(locs.includes("https://lennhabong.pages.dev/san-pham/chau-hoa-tulip-cuc-moc-len"));
   for (const loc of locs) assert.doesNotMatch(loc, /[^:]\/\//);
 });
@@ -111,6 +113,35 @@ test("trang liên hệ có H1, canonical, Zalo và email", () => {
   assert.match(read("index.html"), /<a href="\/lien-he">Liên hệ<\/a>/);
 });
 
+test("góc móc len có 3 bài, canonical riêng và không link .html", () => {
+  const html = read("goc-moc-len/index.html");
+  assert.match(html, /<h1>Học móc len/);
+  assert.match(html, /rel="canonical" href="https:\/\/lennhabong\.pages\.dev\/goc-moc-len\/"/);
+  const hrefs = [...html.matchAll(/href="\.\.\/goc-moc-len\/([a-z0-9-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(
+    [...new Set(hrefs)].sort(),
+    ["cach-chon-len-moc", "cach-moc-hoa-len-don-gian", "nguoi-moi-hoc-moc-len"],
+  );
+  assert.match(html, /"@type": "CollectionPage"/);
+});
+
+test("mỗi bài blog có BlogPosting JSON-LD, canonical và breadcrumb", () => {
+  for (const slug of ["nguoi-moi-hoc-moc-len", "cach-moc-hoa-len-don-gian", "cach-chon-len-moc"]) {
+    const html = read(`goc-moc-len/${slug}.html`);
+    assert.match(html, new RegExp(`rel="canonical" href="https:\\/\\/lennhabong\\.pages\\.dev\\/goc-moc-len\\/${slug}"`));
+    assert.match(html, /class="breadcrumb"/);
+    assert.match(html, /href="\.\.\/assets\/css\/style\.css"/);
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.ok(blocks.length >= 2);
+    const parsed = blocks.map((m) => JSON.parse(m[1]));
+    const post = parsed.find((x) => x["@type"] === "BlogPosting");
+    assert.ok(post, `${slug} thiếu BlogPosting`);
+    assert.equal(post["@type"], "BlogPosting");
+    assert.ok(parsed.some((x) => x["@type"] === "BreadcrumbList"));
+  }
+  assert.match(read("index.html"), /<a href="\/goc-moc-len\/">Góc móc len<\/a>/);
+});
+
 test("trang tất cả sản phẩm có 12 thẻ và H1 riêng", () => {
   const html = read("san-pham/index.html");
   assert.match(html, /<h1>Tất cả sản phẩm<\/h1>/);
@@ -130,7 +161,7 @@ test("robots, 404 và schema trang chủ", () => {
 });
 
 test("URL nội bộ dùng dạng sạch, không còn .html", () => {
-  for (const page of ["index.html", "hoa-moc-len.html", "san-pham/index.html", "san-pham/chau-hoa-tulip-cuc-moc-len.html", "404.html"]) {
+  for (const page of ["index.html", "hoa-moc-len.html", "san-pham/index.html", "san-pham/chau-hoa-tulip-cuc-moc-len.html", "goc-moc-len/index.html", "goc-moc-len/cach-chon-len-moc.html", "404.html"]) {
     assert.doesNotMatch(read(page), /href="[^"]*\.html"/, `${page} còn link .html`);
   }
   assert.doesNotMatch(read("sitemap.xml"), /<loc>[^<]*\.html<\/loc>/);
