@@ -20,7 +20,7 @@ node --test                        # test dữ liệu, build và link nội bộ
 node scripts/check-links.mjs       # kiểm tra link/anchor hỏng trong site đã build
 ```
 
-Kết quả mong đợi: `Built 18 pages`, toàn bộ test PASS, `Checked ... links, 0 broken`.
+Kết quả mong đợi: `Built 19 pages`, toàn bộ test PASS, `Checked ... links, 0 broken`.
 
 > Các file HTML ở thư mục gốc, các trang trong `san-pham/`, `sitemap.xml`, `robots.txt` và `404.html`
 > là **output sinh tự động**. Không sửa trực tiếp — sửa template trong `src/` hoặc dữ liệu trong
@@ -28,13 +28,14 @@ Kết quả mong đợi: `Built 18 pages`, toàn bộ test PASS, `Checked ... li
 >
 > `assets/css/style.css` và `assets/js/app.js` là file nguồn, được sửa trực tiếp.
 
-## Bản đồ 18 trang
+## Bản đồ 19 trang
 
 | URL | Nội dung |
 |---|---|
 | `/` | Trang chủ, 12 sản phẩm, 3 thẻ danh mục |
 | `/san-pham/` | Tất cả sản phẩm, tìm kiếm và sắp xếp |
 | `/ve-tiem` | Về tiệm: câu chuyện, cách làm việc, cam kết |
+| `/lien-he` | Liên hệ: Zalo, điện thoại, email, đặt theo mẫu, FAQ |
 | `/hoa-moc-len` | Danh mục Hoa móc len (4 sản phẩm) |
 | `/thu-bong-moc-khoa` | Danh mục Thú bông & móc khóa (4 sản phẩm) |
 | `/nguyen-lieu-moc-len` | Danh mục Nguyên liệu móc len (4 sản phẩm) |

@@ -1126,6 +1126,10 @@ p {
   font-size: 0.95rem;
 }
 
+.contact-band .btn {
+  margin-top: 22px;
+}
+
 .contact-card {
   padding: 12px 26px 22px;
   border: 1px solid var(--line);
@@ -1179,6 +1183,81 @@ p {
   padding-top: 18px;
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+/* ---------- Contact page ---------- */
+
+.contact-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.contact-quick .btn {
+  margin-top: 0;
+}
+
+.contact-orders {
+  padding: clamp(24px, 4vw, 44px) 0 clamp(44px, 6vw, 68px);
+}
+
+.contact-faq {
+  padding: 0 0 clamp(52px, 7vw, 80px);
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 860px;
+}
+
+.faq-item {
+  padding: 2px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--rose-dark);
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  padding-bottom: 18px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.contact-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 /* ---------- Footer ---------- */

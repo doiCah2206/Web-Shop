@@ -76,13 +76,14 @@ test("12 trang sản phẩm dùng prefix ../ và JSON-LD parse được", () => 
   assert.match(html, /href="\.\.\/san-pham\/[a-z0-9-]+"/);
 });
 
-test("sitemap đúng 18 URL tuyệt đối, không double slash", () => {
+test("sitemap đúng 19 URL tuyệt đối, không double slash", () => {
   const xml = read("sitemap.xml");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 18);
+  assert.equal(locs.length, 19);
   assert.ok(locs.includes("https://lennhabong.pages.dev/"));
   assert.ok(locs.includes("https://lennhabong.pages.dev/san-pham/"));
   assert.ok(locs.includes("https://lennhabong.pages.dev/ve-tiem"));
+  assert.ok(locs.includes("https://lennhabong.pages.dev/lien-he"));
   assert.ok(locs.includes("https://lennhabong.pages.dev/san-pham/chau-hoa-tulip-cuc-moc-len"));
   for (const loc of locs) assert.doesNotMatch(loc, /[^:]\/\//);
 });
@@ -95,6 +96,19 @@ test("trang về tiệm có H1, canonical và link về trang chủ", () => {
   assert.match(html, /class="breadcrumb"/);
   assert.match(html, /href="\/san-pham\/"/);
   assert.doesNotMatch(html, /href="\/#ve-tiem"/);
+});
+
+test("trang liên hệ có H1, canonical, Zalo và email", () => {
+  const html = read("lien-he.html");
+  assert.match(html, /<h1>Nhắn tiệm một câu/);
+  assert.match(html, /rel="canonical" href="https:\/\/lennhabong\.pages\.dev\/lien-he"/);
+  assert.match(html, /class="breadcrumb"/);
+  assert.match(html, /href="https:\/\/zalo\.me\/0912345678"/);
+  assert.match(html, /href="mailto:hello@moclennhabong\.vn"/);
+  assert.match(html, /id="contactPhone"/);
+  assert.doesNotMatch(html, /href="\/#lien-he"/);
+  // nav trỏ thẳng tới trang liên hệ, không còn kéo xuống trang chủ
+  assert.match(read("index.html"), /<a href="\/lien-he">Liên hệ<\/a>/);
 });
 
 test("trang tất cả sản phẩm có 12 thẻ và H1 riêng", () => {

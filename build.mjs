@@ -130,6 +130,7 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
   const home = readSource("src/pages/home.html");
   const productsTemplate = readSource("src/pages/products.html");
   const aboutTemplate = readSource("src/pages/about.html");
+  const contactTemplate = readSource("src/pages/contact.html");
   const categoryTemplate = readSource("src/pages/category.html");
   const productTemplate = readSource("src/pages/product.html");
   const notFoundTemplate = readSource("src/pages/404.html");
@@ -202,6 +203,19 @@ export function buildSite({ outDir = ROOT, quiet = false } = {}) {
   pages.push("ve-tiem.html");
   urls.push(`${SITE.domain}/ve-tiem`);
   output.push({ page: "ve-tiem.html", html: aboutHtml });
+
+  const contactBody = renderPage(contactTemplate, { PREFIX: "" });
+  const contactHtml = renderDocument({
+    body: contactBody,
+    title: `Liên hệ & đặt hàng — ${SITE.name}`,
+    description:
+      "Liên hệ Móc Len Nhà Bông qua Zalo, điện thoại hoặc email. Nhận làm hoa len, thú bông theo mẫu riêng, giao hàng toàn quốc, phản hồi trong 2 giờ.",
+    canonical: `${SITE.domain}/lien-he`,
+    ogImage: `${SITE.domain}/assets/img/yarn-milk-cotton.jpg`,
+  });
+  pages.push("lien-he.html");
+  urls.push(`${SITE.domain}/lien-he`);
+  output.push({ page: "lien-he.html", html: contactHtml });
 
   for (const category of Object.values(CATEGORIES)) {
     const items = PRODUCTS.filter((product) => product.category === category.key);
