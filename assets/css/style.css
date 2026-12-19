@@ -431,9 +431,9 @@ p {
 .hero-inner {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
   align-items: center;
-  gap: clamp(32px, 6vw, 76px);
+  gap: clamp(28px, 4vw, 54px);
 }
 
 .eyebrow {
@@ -446,8 +446,9 @@ p {
 }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 5.4vw, 4.35rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .hero h1 em {
@@ -2461,7 +2462,11 @@ p {
   }
 
   .hero h1 {
-    font-size: clamp(2.2rem, 9vw, 3rem);
+    font-size: clamp(1.65rem, 6.6vw, 2.2rem);
+  }
+
+  .hero h1 br {
+    display: none;
   }
 
   .hero-media {
